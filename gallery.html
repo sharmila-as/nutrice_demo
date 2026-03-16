@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Nutrice Ice Candy</title>
+  <meta name="description" content="Browse the Nutrice Ice Candy gallery — our products, outlets, and franchise stories." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* Lightbox */
+    .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:2000; align-items:center; justify-content:center; }
+    .lightbox.open { display:flex; }
+    .lightbox-inner { position:relative; max-width:520px; width:90vw; }
+    .lightbox-card {
+      background:#fff; border-radius:28px; padding:50px 30px; text-align:center;
+      box-shadow:0 30px 80px rgba(0,0,0,0.4);
+      animation:fadeInUp 0.3s ease;
+    }
+    .lightbox-emoji { font-size:5rem; margin-bottom:16px; }
+    .lightbox-name { font-family:'Baloo 2',cursive; font-size:1.8rem; font-weight:800; color:var(--choco); }
+    .lightbox-sub  { color:var(--choco-light); font-size:0.9rem; margin-top:6px; }
+    .lightbox-close {
+      position:absolute; top:-14px; right:-14px;
+      width:40px; height:40px; background:var(--orange); color:#fff;
+      border-radius:50%; border:none; font-size:18px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:var(--transition);
+    }
+    .lightbox-close:hover { background:var(--choco); transform:rotate(90deg); }
+  </style>
+</head>
+<body>
+
+  <a href="https://wa.me/919790106025?text=Hello%2C%20I%20visited%20the%20Nutrice%20website." class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🍦</div>
+      <div><div class="nav-logo-text">NUTRICE</div><div class="nav-logo-sub">Ice Candy Brand</div></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="franchise.html">Franchise</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="franchise.html" class="nav-cta">Start Franchise</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">🏠 Home</a><a href="products.html">🍦 Products</a>
+    <a href="franchise.html">🏪 Franchise</a><a href="gallery.html">🖼️ Gallery</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="franchise.html" class="mob-cta">🚀 Start Your Franchise</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right" style="font-size:10px"></i><span style="color:var(--yellow)">Gallery</span></div>
+    <h1>Our <span>Gallery</span></h1>
+    <p>A colorful world of ice candies, happy customers, and thriving franchise outlets</p>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">🖼️ Visual Showcase</div>
+        <h2>The <span>Nutrice World</span></h2>
+        <p>Tap any card to learn more about our flavors and outlet experiences.</p>
+        <div class="divider"></div>
+      </div>
+
+      <!-- FLAVORS Gallery -->
+      <h3 style="font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;color:var(--choco);margin-bottom:24px" class="reveal">🍦 Our Flavors</h3>
+      <div class="gallery-grid" style="margin-bottom:50px">
+        <div class="gallery-item gc-1 reveal" onclick="openLightbox('🍦','Black Forest','₹20 Premium Ice Candy')">
+          <div class="gallery-placeholder"><div class="g-icon">🍰</div>Black Forest</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item gc-2 reveal" onclick="openLightbox('🟢','Pistachio Lotus','₹40 Premium Collection')">
+          <div class="gallery-placeholder"><div class="g-icon">🟢</div>Pistachio Lotus</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item gc-3 reveal" onclick="openLightbox('🍫','Ferrero Rocher','₹40 Premium Collection')">
+          <div class="gallery-placeholder"><div class="g-icon">🍫</div>Ferrero Rocher</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item gc-4 reveal" onclick="openLightbox('🫐','Blueberry Lotus','₹40 Premium Collection')">
+          <div class="gallery-placeholder"><div class="g-icon">🫐</div>Blueberry Lotus</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item gc-5 reveal" onclick="openLightbox('🍦','Mava Kulfi','₹30 Traditional Kulfi')">
+          <div class="gallery-placeholder"><div class="g-icon">🍦</div>Mava Kulfi</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item gc-6 reveal" onclick="openLightbox('💎','Galaxy Gems','₹30 Special')">
+          <div class="gallery-placeholder"><div class="g-icon">💎</div>Galaxy Gems</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item gc-7 reveal" onclick="openLightbox('🌹','Ice Falooda','₹30 Special')">
+          <div class="gallery-placeholder"><div class="g-icon">🌹</div>Ice Falooda</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item gc-8 reveal" onclick="openLightbox('🥮','Kunjafa','₹40 Premium Collection')">
+          <div class="gallery-placeholder"><div class="g-icon">🥮</div>Kunjafa</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item gc-9 reveal" onclick="openLightbox('🩷','Cotton Candy','₹20 Premium Ice Candy')">
+          <div class="gallery-placeholder"><div class="g-icon">🩷</div>Cotton Candy</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+      </div>
+
+      <!-- OUTLETS Gallery -->
+      <h3 style="font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;color:var(--choco);margin-bottom:24px" class="reveal">🏪 Our Outlets</h3>
+      <div class="gallery-grid" style="margin-bottom:50px">
+        <div class="gallery-item reveal" style="background:linear-gradient(135deg,#FF6B2B,#FFD700)" onclick="openLightbox('🏪','Nutrice Franchise Shop','Full Shop Setup — Kerala')">
+          <div class="gallery-placeholder"><div class="g-icon">🏪</div>Shop Outlet</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item reveal" style="background:linear-gradient(135deg,#9B59B6,#3498DB)" onclick="openLightbox('🛒','Nutrice Kiosk','Kiosk Setup — Mall Outlet')">
+          <div class="gallery-placeholder"><div class="g-icon">🛒</div>Kiosk Outlet</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item reveal" style="background:linear-gradient(135deg,#4ECDC4,#2ECC71)" onclick="openLightbox('🌴','Kerala Outlets','100+ Locations Across Kerala')">
+          <div class="gallery-placeholder"><div class="g-icon">🌴</div>Kerala Outlets</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item reveal" style="background:linear-gradient(135deg,#E74C3C,#FF6B2B)" onclick="openLightbox('🏙️','Tamil Nadu Outlets','50+ Locations Across Tamil Nadu')">
+          <div class="gallery-placeholder"><div class="g-icon">🏙️</div>TN Outlets</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item reveal" style="background:linear-gradient(135deg,#3D1A00,#6B3A1F)" onclick="openLightbox('🎉','Happy Customers','Smiles with every Nutrice candy!')">
+          <div class="gallery-placeholder"><div class="g-icon">🎉</div>Happy Customers</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item reveal" style="background:linear-gradient(135deg,#FFD700,#FF6B9D)" onclick="openLightbox('⭐','Franchise Success','Join 150+ franchisees across South India')">
+          <div class="gallery-placeholder"><div class="g-icon">⭐</div>Success Stories</div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+      </div>
+
+      <!-- Instagram CTA -->
+      <div class="reveal" style="background:linear-gradient(135deg,#405DE6,#C13584,#FD1D1D);border-radius:var(--radius-xl);padding:50px;text-align:center">
+        <div style="font-size:3rem;margin-bottom:14px">📸</div>
+        <h3 style="font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:800;color:#fff;margin-bottom:10px">Follow Us on Instagram</h3>
+        <p style="color:rgba(255,255,255,0.85);margin-bottom:28px">See our latest products, franchise success stories, and more on Instagram!</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <a href="https://www.instagram.com/nutrice.icecandy" target="_blank"
+             style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);color:#fff;padding:14px 24px;border-radius:100px;font-weight:800;text-decoration:none;transition:all 0.3s"
+             onmouseover="this.style.background='rgba(255,255,255,0.3)'"
+             onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+            <i class="fab fa-instagram" style="font-size:20px"></i>
+            @nutrice.icecandy <span style="font-size:0.75rem;opacity:0.8">(Kerala)</span>
+          </a>
+          <a href="https://www.instagram.com/nutrice_official_tn" target="_blank"
+             style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.4);color:#fff;padding:14px 24px;border-radius:100px;font-weight:800;text-decoration:none;transition:all 0.3s"
+             onmouseover="this.style.background='rgba(255,255,255,0.3)'"
+             onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+            <i class="fab fa-instagram" style="font-size:20px"></i>
+            @nutrice_official_tn <span style="font-size:0.75rem;opacity:0.8">(Tamil Nadu)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <div class="lightbox-card">
+        <div class="lightbox-emoji" id="lbEmoji">🍦</div>
+        <div class="lightbox-name" id="lbName">Flavor Name</div>
+        <div class="lightbox-sub"  id="lbSub">Category</div>
+        <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a href="products.html" class="btn btn-primary">See All Products</a>
+          <button class="btn btn-wa" onclick="quickFranchiseEnquiry()"><i class="fab fa-whatsapp"></i> Enquire</button>
+        </div>
+      </div>
+      <button class="lightbox-close" onclick="closeLightbox(null,true)">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">🍦 NUTRICE</div>
+        <p>Real Milk &amp; Fruit Based Ice Candies. Pure goodness in every bite.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/nutrice.icecandy" target="_blank" class="footer-social"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.instagram.com/nutrice_official_tn" target="_blank" class="footer-social"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/919790106025" target="_blank" class="footer-social"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="franchise.html">Franchise</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Social</h4><ul><li><a href="https://www.instagram.com/nutrice.icecandy" target="_blank">Instagram (Kerala)</a></li><li><a href="https://www.instagram.com/nutrice_official_tn" target="_blank">Instagram (TN)</a></li><li><a href="https://wa.me/919790106025" target="_blank">WhatsApp</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:9790106025"><i class="fas fa-phone" style="margin-right:6px;color:var(--orange)"></i>9790106025</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 <span>NUTRICE Ice Candy</span>. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    function openLightbox(emoji, name, sub) {
+      document.getElementById('lbEmoji').textContent = emoji;
+      document.getElementById('lbName').textContent  = name;
+      document.getElementById('lbSub').textContent   = sub;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(e, force) {
+      if (force || (e && e.target === document.getElementById('lightbox'))) {
+        document.getElementById('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(null, true); });
+  </script>
+</body>
+</html>
